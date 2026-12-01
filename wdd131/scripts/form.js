@@ -27,12 +27,12 @@ const products = [
 ];
 
 const productSelect = document.getElementById("productName");
-for (let i = 0; i < products.length; i++) {
+products.forEach((product) => {
   const option = document.createElement("option");
-  option.value = products[i].id;
-  option.textContent = products[i].name;
+  option.value = product.id;
+  option.textContent = product.name;
   productSelect.appendChild(option);
-}
+});
 
 document.getElementById("currentyear").textContent = new Date().getFullYear();
 document.getElementById("lastModified").textContent = "Last Modification: " + document.lastModified;
