@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLife | Beginner Workout Routines</title>
+  <meta name="description" content="Browse beginner-friendly cardio, strength, and flexibility workouts you can do at home with no equipment.">
+  <meta name="author" content="Emmanuel U. Innocent">
+  <link rel="stylesheet" href="styles/fitlife.css">
+  <script src="scripts/fitlife.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Fit<span>Life</span></a>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workouts.html" class="active">Workouts</a></li>
+          <li><a href="healthy-livings.html">Healthy Living</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-banner">
+      <div class="banner-text">
+        <h1>Workouts for Beginners</h1>
+        <p>Choose a type of workout and save the routines you want to try.</p>
+      </div>
+      <img src="images/workout-cardio.jpg" alt="Illustration of dumbbell and stopwatch for home workouts" width="500" height="320" loading="lazy">
+    </section>
+    <section class="section-block" aria-labelledby="filterHeading">
+      <div class="filter-header">
+        <h2 id="filterHeading">Choose Your Focus</h2>
+        <p id="favoriteSummary" class="badge-summary" aria-live="polite"></p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter workouts by category">
+        <button type="button" class="filter-btn active" data-category="all">All Workouts</button>
+        <button type="button" class="filter-btn" data-category="Strength">Strength</button>
+        <button type="button" class="filter-btn" data-category="Cardio">Cardio</button>
+        <button type="button" class="filter-btn" data-category="Mobility">Mobility</button>
+        <button type="button" class="filter-btn" data-category="favorites">Saved Favorites</button>
+      </div>
+      <div id="workoutGrid" class="card-grid"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy;<span id="currentYear"></span> FitLife | Emmanuel U. Innocent | Nigeria</p>
+    <p id="lastModified"></p>
+    <p><a href="references.html">References &amp; Image Credits</a></p>
+  </footer>
+</body>
+</html>

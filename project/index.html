@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLife | Beginner Fitness &amp; Healthy Living</title>
+  <meta name="description" content="FitLife helps beginners build sustainable exercise routines, healthy eating habits, and daily wellness goals.">
+  <meta name="author" content="Emmanuel U. Innocent">
+  <link rel="stylesheet" href="styles/fitlife.css">
+  <script src="scripts/fitlife.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Fit<span>Life</span></a>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="workouts.html">Workouts</a></li>
+          <li><a href="healthy-livings.html">Healthy Living</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Start Building Healthy Habits</h1>
+        <p>You do not need expensive equipment to get started. FitLife shares simple workouts and everyday habits that beginners can try at home.</p>
+        <div class="hero-actions">
+          <a href="workouts.html" class="btn btn-primary">Explore Beginner Workouts</a>
+          <a href="healthy-livings.html" class="btn btn-secondary">Daily Healthy Habits</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/hero-fitness.jpg" alt="Illustration of an active runner and wellness heart icon" width="600" height="400" loading="lazy">
+      </div>
+    </section>
+    <section class="section-block">
+      <h2>Three Basics of Fitness</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>1. Consistent Movement</h3>
+          <p>Start with 20 to 30 minutes of bodyweight movement three days a week to build endurance and joint stability safely.</p>
+        </article>
+        <article class="card">
+          <h3>2. Balanced Nutrition</h3>
+          <p>Focus on whole foods—lean proteins, colorful vegetables, whole grains, and steady hydration—rather than restrictive dieting.</p>
+        </article>
+        <article class="card">
+          <h3>3. Quality Recovery</h3>
+          <p>Muscles grow and energy resets when you sleep 7 to 8 hours per night and take scheduled rest days.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section-block tracker-panel" aria-labelledby="trackerHeading">
+      <h2 id="trackerHeading">Daily Hydration Tracker</h2>
+      <p>Track your daily water intake (goal: 8 glasses). Your progress is saved automatically in your browser.</p>
+      <div class="tracker-controls">
+        <button type="button" id="addWaterBtn" class="btn btn-primary">+ Add 1 Glass of Water</button>
+        <button type="button" id="resetWaterBtn" class="btn btn-outline">Reset Today</button>
+      </div>
+      <p id="waterStatus" class="status-message" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy;<span id="currentYear"></span> FitLife | Emmanuel U. Innocent | Nigeria</p>
+    <p id="lastModified"></p>
+    <p><a href="references.html">References &amp; Image Credits</a></p>
+  </footer>
+</body>
+</html>

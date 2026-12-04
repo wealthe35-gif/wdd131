@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLife | Healthy Living &amp; Daily Wellness Plan</title>
+  <meta name="description" content="Practical tips for balanced nutrition, hydration, and restful sleep, plus a personalized beginner wellness check-in form.">
+  <meta name="author" content="Emmanuel U. Innocent">
+  <link rel="stylesheet" href="styles/fitlife.css">
+  <script src="scripts/fitlife.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Fit<span>Life</span></a>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        &#9776;
+      </button>
+      <nav id="primaryNav" class="primary-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="workouts.html">Workouts</a></li>
+          <li><a href="healthy-livings.html" class="active">Healthy Living</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-banner">
+      <div class="banner-text">
+        <h1>Healthy Living Tips</h1>
+        <p>Exercise is easier to keep up with when you also eat well, drink water, and get enough sleep.</p>
+      </div>
+      <img src="images/healthy-habits.jpg" alt="Illustration of balanced healthy plate and water bottle" width="500" height="320" loading="lazy">
+    </section>
+    <section class="section-block">
+      <h2>Healthy Habits to Try</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Smart Plate Method</h3>
+          <p>Fill half your plate with vegetables or fruit, one quarter with lean protein (beans, fish, eggs, poultry), and one quarter with whole grains.</p>
+        </article>
+        <article class="card">
+          <h3>Consistent Hydration</h3>
+          <p>Drink a glass of water right after waking up and keep a reusable bottle nearby during work or study sessions to avoid fatigue.</p>
+        </article>
+        <article class="card">
+          <h3>Sleep Routine</h3>
+          <p>Aim for 7 to 8 hours of sleep by dimming screens 30 minutes before bed and waking up at the same time each morning.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="wellnessFormHeading">
+      <h2 id="wellnessFormHeading">Make a Simple Wellness Plan</h2>
+      <p>Fill in the form to get a few suggestions based on your goals.</p>
+      <form id="wellnessForm" class="wellness-form">
+        <div class="form-group">
+          <label for="memberName">Your First Name</label>
+          <input type="text" id="memberName" name="memberName" required placeholder="e.g., Emmanuel">
+        </div>
+        <div class="form-group">
+          <label for="primaryGoal">Primary Health Goal</label>
+          <select id="primaryGoal" name="primaryGoal" required>
+            <option value="" disabled selected>Select your main goal...</option>
+            <option value="energy">Boost Daily Energy</option>
+            <option value="strength">Build Beginner Strength</option>
+            <option value="weight">Manage Weight Healthily</option>
+            <option value="sleep">Improve Sleep &amp; Recovery</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="sleepHours">Average Hours of Sleep Per Night</label>
+          <input type="number" id="sleepHours" name="sleepHours" min="3" max="14" step="0.5" required placeholder="e.g., 7">
+        </div>
+        <fieldset class="form-group">
+          <legend>Which habits will you practice this week?</legend>
+          <div class="checkbox-row">
+            <input type="checkbox" id="habitWater" name="habits" value="Drink 8 glasses of water">
+            <label for="habitWater">Drink 8 glasses of water daily</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="habitWalk" name="habits" value="Walk 20 minutes">
+            <label for="habitWalk">Walk or stretch for 20 minutes</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="habitVeggies" name="habits" value="Eat vegetables with lunch">
+            <label for="habitVeggies">Include vegetables with lunch or dinner</label>
+          </div>
+        </fieldset>
+        <div class="form-group">
+          <label for="personalNote">Personal Motivation Note (Optional)</label>
+          <textarea id="personalNote" name="personalNote" rows="3" placeholder="Write a short reminder to keep yourself motivated..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Save My Wellness Plan</button>
+      </form>
+      <div id="planResult" class="result-panel" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy;<span id="currentYear"></span> FitLife | Emmanuel U. Innocent | Nigeria</p>
+    <p id="lastModified"></p>
+    <p><a href="references.html">References &amp; Image Credits</a></p>
+  </footer>
+</body>
+</html>
