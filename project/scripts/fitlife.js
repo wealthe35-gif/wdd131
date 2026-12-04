@@ -67,11 +67,11 @@ function updateFooterMetadata() {
   const dateElement = document.getElementById("lastModified");
 
   if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+    yearElement.textContent = `${new Date().getFullYear()}`;
   }
 
   if (dateElement) {
-    dateElement.textContent = "Last Modified: " + document.lastModified;
+    dateElement.textContent = `Last Modified: ${document.lastModified}`;
   }
 }
 
@@ -88,12 +88,12 @@ function initWaterTracker() {
 
   function showWaterStatus() {
     if (glasses === 0) {
-      waterStatus.textContent = "You have logged 0 of 8 glasses today. Start with your first glass!";
+      waterStatus.textContent = `You have logged 0 of 8 glasses today. Start with your first glass!`;
     } else if (glasses < 8) {
       const remaining = 8 - glasses;
-      waterStatus.textContent = "You have logged " + glasses + " glass(es). " + remaining + " more to reach your goal.";
+      waterStatus.textContent = `You have logged ${glasses} glass(es). ${remaining} more to reach your goal.`;
     } else {
-      waterStatus.textContent = "Goal reached! You have logged " + glasses + " glasses of water.";
+      waterStatus.textContent = `Goal reached! You have logged ${glasses} glasses of water.`;
     }
   }
 
@@ -152,7 +152,7 @@ function initWorkoutLibrary() {
     let filteredWorkouts = [];
 
     if (favoriteSummary) {
-      favoriteSummary.textContent = "Saved Favorites: " + favorites.length;
+      favoriteSummary.textContent = `Saved Favorites: ${favorites.length}`;
     }
 
     if (activeCategory === "all") {
@@ -168,34 +168,35 @@ function initWorkoutLibrary() {
     }
 
     if (filteredWorkouts.length === 0) {
-      workoutGrid.innerHTML = '<p class="status-message">You have not saved any workouts yet. Choose a routine and click Save Routine.</p>';
+      workoutGrid.innerHTML = `<p class="status-message">You have not saved any workouts yet. Choose a routine and click Save Routine.</p>`;
       return;
     }
 
-    workoutGrid.innerHTML = "";
+    workoutGrid.innerHTML = ``;
 
     filteredWorkouts.forEach(function (workout) {
       const isSaved = favorites.includes(workout.id);
-      let buttonText = "Save Routine";
-      let buttonStyle = "btn btn-secondary";
+      let buttonText = `Save Routine`;
+      let buttonStyle = `btn btn-secondary`;
 
       if (isSaved) {
-        buttonText = "Saved to Favorites";
-        buttonStyle = "btn btn-primary";
+        buttonText = `Saved to Favorites`;
+        buttonStyle = `btn btn-primary`;
       }
 
       const workoutCard = document.createElement("article");
-      workoutCard.className = "card";
-      workoutCard.innerHTML =
-        '<div>' +
-          '<span class="meta-tag">' + workout.category + " &bull; " + workout.duration + "</span>" +
-          "<h3>" + workout.title + "</h3>" +
-          "<p>" + workout.description + "</p>" +
-        "</div>";
+      workoutCard.className = `card`;
+      workoutCard.innerHTML = `
+        <div>
+          <span class="meta-tag">${workout.category} &bull; ${workout.duration}</span>
+          <h3>${workout.title}</h3>
+          <p>${workout.description}</p>
+        </div>
+      `;
 
       const saveButton = document.createElement("button");
-      saveButton.type = "button";
-      saveButton.className = buttonStyle + " fav-toggle";
+      saveButton.type = `button`;
+      saveButton.className = `${buttonStyle} fav-toggle`;
       saveButton.textContent = buttonText;
       saveButton.addEventListener("click", function () {
         toggleFavoriteWorkout(workout.id);
@@ -244,48 +245,49 @@ function initWellnessForm() {
       selectedHabits.push(checkbox.value);
     });
 
-    let goalTip = "Try to move for at least 20 minutes, three times this week.";
+    let goalTip = `Try to move for at least 20 minutes, three times this week.`;
 
     if (primaryGoal === "energy") {
-      goalTip = "Drink water, get some morning light, and try a 15-minute walk.";
+      goalTip = `Drink water, get some morning light, and try a 15-minute walk.`;
     } else if (primaryGoal === "strength") {
-      goalTip = "Try two full-body strength sessions this week, with rest between them.";
+      goalTip = `Try two full-body strength sessions this week, with rest between them.`;
     } else if (primaryGoal === "weight") {
-      goalTip = "Try to include different food groups in your meals and stay active.";
+      goalTip = `Try to include different food groups in your meals and stay active.`;
     } else if (primaryGoal === "sleep") {
-      goalTip = "Put screens away before bed and try to wake up at a regular time.";
+      goalTip = `Put screens away before bed and try to wake up at a regular time.`;
     }
 
-    let sleepAdvice = "You reported " + sleepHours + " hours of sleep. Keep a regular sleep routine.";
+    let sleepAdvice = `You reported ${sleepHours} hours of sleep. Keep a regular sleep routine.`;
 
     if (sleepHours < 7) {
-      sleepAdvice = "You reported " + sleepHours + " hours of sleep. You could try going to bed 30 minutes earlier.";
+      sleepAdvice = `You reported ${sleepHours} hours of sleep. You could try going to bed 30 minutes earlier.`;
     }
 
-    let habitsText = "You have not selected a habit yet. Start with one small change.";
+    let habitsText = `You have not selected a habit yet. Start with one small change.`;
 
     if (selectedHabits.length > 0) {
-      habitsText = selectedHabits.join(", ");
+      habitsText = `${selectedHabits.join(", ")}`;
     }
 
     let checkInCount = Number(localStorage.getItem("fitlifeCheckinCount")) || 0;
     checkInCount = checkInCount + 1;
     localStorage.setItem("fitlifeCheckinCount", checkInCount);
 
-    let noteMarkup = "";
+    let noteMarkup = ``;
     if (personalNote !== "") {
-      noteMarkup = "<p><strong>Your Motivation Reminder:</strong> " + personalNote + "</p>";
+      noteMarkup = `<p><strong>Your Motivation Reminder:</strong> ${personalNote}</p>`;
     }
 
-    planResult.innerHTML =
-      '<div class="result-card">' +
-        "<h3>Welcome, " + memberName + "! Your Plan Is Saved</h3>" +
-        "<p><strong>Recommended Focus:</strong> " + goalTip + "</p>" +
-        "<p><strong>Sleep Feedback:</strong> " + sleepAdvice + "</p>" +
-        "<p><strong>Weekly Habits Selected:</strong> " + habitsText + "</p>" +
-        noteMarkup +
-        "<p><strong>Total Wellness Check-Ins Completed:</strong> " + checkInCount + "</p>" +
-      "</div>";
+    planResult.innerHTML = `
+      <div class="result-card">
+        <h3>Welcome, ${memberName}! Your Plan Is Saved</h3>
+        <p><strong>Recommended Focus:</strong> ${goalTip}</p>
+        <p><strong>Sleep Feedback:</strong> ${sleepAdvice}</p>
+        <p><strong>Weekly Habits Selected:</strong> ${habitsText}</p>
+        ${noteMarkup}
+        <p><strong>Total Wellness Check-Ins Completed:</strong> ${checkInCount}</p>
+      </div>
+    `;
   });
 }
 
